@@ -5,15 +5,26 @@ function queue(name,time) {
                 resolve(name)
             }, time);
         }else{
-            reject(console.log("Output Gagal"))
+            reject("Output Salah!")
         }
     })
 }
 
-queue("Jhon",1500)
-.then((result)=>{ console.log(result); return queue("Ed",2000)})
-.then((result)=>{ console.log(result);return queue("Jane",500)})
-.then((result)=>{ console.log(result)})
-.catch((result)=>{ console.log(result);})
+// queue("John",1500)
+// .then((result)=>{ console.log(result); return queue("Ed",2000)})
+// .then((result)=>{ console.log(result);return queue("Jane",500)})
+// .then((result)=>{ console.log(result)})
+// .catch((result)=>{ console.log(result);})
+
+async function callQueue() {
+    const queue1 = await queue("John",1500)
+    console.log(queue1)
+    const queue2 = await queue("Ed", 2000)
+    console.log(queue2)
+    const queue3 = await queue("Jane", 500)
+    console.log(queue3)
+}
+
+callQueue()
 
 
