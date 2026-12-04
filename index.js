@@ -17,12 +17,16 @@ function queue(name,time) {
 // .catch((result)=>{ console.log(result);})
 
 async function callQueue() {
-    const queue1 = await queue("John",1500)
-    console.log(queue1)
-    const queue2 = await queue("Ed", 2000)
-    console.log(queue2)
-    const queue3 = await queue("Jane", 500)
-    console.log(queue3)
+    try {
+        const queue1 = await queue("John",1500)
+        console.log(queue1)
+        const queue2 = await queue("Ed", 2000)
+        console.log(queue2)
+        const queue3 = await queue("Jane", 500)
+        console.log(queue3)
+    } catch (err) {
+        console.log(err)
+    }
 }
 
 callQueue()
