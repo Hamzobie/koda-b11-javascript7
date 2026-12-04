@@ -2,7 +2,7 @@ function queue(name,time) {
     return new Promise((resolve, reject) => {
         if(typeof(name)==="string"){
             setTimeout(() => {
-                resolve(console.log(name))
+                resolve(name)
             }, time);
         }else{
             reject(console.log("Output Gagal"))
@@ -10,6 +10,10 @@ function queue(name,time) {
     })
 }
 
-queue("Jhon",1500).then(()=>{return queue("Ed",2000)}).then(()=>{return queue("Jane",500)})
+queue("Jhon",1500)
+.then((result)=>{ console.log(result); return queue("Ed",2000)})
+.then((result)=>{ console.log(result);return queue("Jane",500)})
+.then((result)=>{ console.log(result)})
+.catch((result)=>{ console.log(result);})
 
 
